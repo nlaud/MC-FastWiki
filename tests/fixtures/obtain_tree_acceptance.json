@@ -7535,6 +7535,13 @@
                   {
                     "method": "mob_loot",
                     "station": null,
+                    "note": "dropped by Frostbite",
+                    "source_id": "droptable/Frostbite",
+                    "inputs": []
+                  },
+                  {
+                    "method": "mob_loot",
+                    "station": null,
                     "note": "dropped by Husk",
                     "source_id": "droptable/Husk",
                     "inputs": []
@@ -20579,6 +20586,13 @@
                                         "station": null,
                                         "note": "dropped by Drowned",
                                         "source_id": "droptable/Drowned",
+                                        "inputs": []
+                                      },
+                                      {
+                                        "method": "mob_loot",
+                                        "station": null,
+                                        "note": "dropped by Frostbite",
+                                        "source_id": "droptable/Frostbite",
                                         "inputs": []
                                       },
                                       {
