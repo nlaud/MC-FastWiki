@@ -2096,21 +2096,26 @@ describe("Section renderers with real committed build data", () => {
       );
       const el = renderGenerationInfo(genSection, ctx);
 
-      // Overworld dimension, peak -64, 13 attempts/chunk, all biomes.
+      // Overworld dimension, peak -64, 13 attempts/chunk, 56 overworld biomes.
       //
       // The biome count comes from the section rather than a literal. Every
       // Minecraft release that adds one overworld biome moves it -- 26.3 added
       // Dappled Forest and took it from 55 to 56 -- and a literal here would
-      // fail the build for a number nobody got wrong.
+      // fail the build for a number nobody got wrong. 26.4 added Ice Caves,
+      // which runs no diamond ore, so the scope no longer covers every
+      // overworld biome and renders its count as a collapsible list.
       const overworld = requireItem(
         genSection.scopes.find((scope) => scope.dimension === "overworld"),
         "Diamond Ore overworld scope",
       );
-      expect(overworld.allBiomesOfDimension).toBe(true);
       expect(el.textContent).toContain("Overworld");
       expect(el.textContent).toContain("Y -64 to 16 (peak: Y -64)");
       expect(el.textContent).toContain("13");
-      expect(el.textContent).toContain(`All Overworld biomes (${String(overworld.biomeCount)})`);
+      expect(el.textContent).toContain(
+        overworld.allBiomesOfDimension
+          ? `All Overworld biomes (${String(overworld.biomeCount)})`
+          : `${String(overworld.biomeCount)} biomes`,
+      );
 
       // Veins table with 4 rows
       const table = requireItem(el.querySelector(".generation-veins-table"), "veins table");
@@ -2615,8 +2620,10 @@ describe("Section renderers with real committed build data", () => {
           "blocks container",
         );
         expect(blocksEl.textContent).toContain("Melon");
+        // The count comes from the section: 26.4's Ice Caves runs only a few
+        // features, which took the overworld-wide set from 21 blocks to 5.
         expect(blocksEl.textContent).toContain(
-          "Plus 21 more blocks common to every Overworld biome.",
+          `Plus ${String(biomeInfo.commonBlocksCount ?? 0)} more blocks common to every Overworld biome.`,
         );
       });
 

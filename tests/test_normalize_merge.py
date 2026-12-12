@@ -1992,7 +1992,7 @@ def test_every_music_disc_in_the_built_data_carries_its_own_name() -> None:
             if entity["id"].startswith("minecraft:music_disc"):
                 names[entity["id"]] = entity["name"]
 
-    assert len(names) == 22
+    assert len(names) == 23
     # No disc is left as the bare stack name, and no two share one.
     assert "Music Disc" not in names.values()
     assert len(set(names.values())) == len(names)

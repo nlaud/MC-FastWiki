@@ -117,7 +117,7 @@ def test_armor_trims_all_resolve_non_empty_found_in() -> None:
 
 
 def test_advancements_drift_guard() -> None:
-    """The built advancements page holds exactly 126 advancement entities across 5 groups."""
+    """The built advancements page holds exactly 127 advancement entities across 5 groups."""
     collection_entities = _load_shard_entities("collection-0")
     adv_entity = next(
         (e for e in collection_entities if e.get("id") == "collection:advancements"),
@@ -167,7 +167,7 @@ def test_advancements_drift_guard() -> None:
 
         total_members += len(members)
 
-    assert total_members == 126, f"Expected 126 total advancement members, got {total_members}"
+    assert total_members == 127, f"Expected 127 total advancement members, got {total_members}"
 
 
 def test_compostable_drift_guard() -> None:
@@ -293,7 +293,7 @@ def test_chest_loot_drift_guard() -> None:
     members_by_id = {m["ref"]["id"]: m for m in members}
     ac = members_by_id["minecraft:ancient_city"]["values"]
     assert ac["chest.containers"] == "2"
-    assert ac["chest.items"] == "32"
+    assert ac["chest.items"] == "33"
 
     bm = members_by_id["minecraft:mineshaft_mesa"]["values"]
     assert bm["chest.containers"] == "1"
