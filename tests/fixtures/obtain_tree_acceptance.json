@@ -26105,6 +26105,83 @@
           "method": "brewing",
           "station": "brewing_stand",
           "note": null,
+          "source_id": "brewing/container/splash/freezing",
+          "inputs": [
+            {
+              "label": "minecraft:gunpowder",
+              "item": "minecraft:gunpowder",
+              "tag": null,
+              "count": 1,
+              "members": [],
+              "node": {
+                "item": "minecraft:gunpowder",
+                "producers": [],
+                "expandable": false,
+                "back_reference": "root.producers.1.inputs.0"
+              }
+            },
+            {
+              "label": "minecraft:potion/freezing",
+              "item": "minecraft:potion/freezing",
+              "tag": null,
+              "count": 1,
+              "members": [],
+              "node": {
+                "item": "minecraft:potion/freezing",
+                "producers": [
+                  {
+                    "method": "brewing",
+                    "station": "brewing_stand",
+                    "note": null,
+                    "source_id": "brewing/effect/freezing",
+                    "inputs": [
+                      {
+                        "label": "minecraft:ice_ball",
+                        "item": "minecraft:ice_ball",
+                        "tag": null,
+                        "count": 1,
+                        "members": [],
+                        "node": {
+                          "item": "minecraft:ice_ball",
+                          "producers": [
+                            {
+                              "method": "mob_loot",
+                              "station": null,
+                              "note": "dropped by Frostbite",
+                              "source_id": "droptable/Frostbite",
+                              "inputs": []
+                            }
+                          ],
+                          "expandable": false,
+                          "back_reference": null
+                        }
+                      },
+                      {
+                        "label": "minecraft:potion/awkward",
+                        "item": "minecraft:potion/awkward",
+                        "tag": null,
+                        "count": 1,
+                        "members": [],
+                        "node": {
+                          "item": "minecraft:potion/awkward",
+                          "producers": [],
+                          "expandable": false,
+                          "back_reference": "root.producers.2.inputs.1.producers.0.inputs.1"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "expandable": false,
+                "back_reference": null
+              }
+            }
+          ]
+        },
+        {
+          "method": "brewing",
+          "station": "brewing_stand",
+          "note": null,
           "source_id": "brewing/container/splash/harming",
           "inputs": [
             {
@@ -26517,7 +26594,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -26545,7 +26622,7 @@
                                     "item": "minecraft:spider_eye",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0.producers.0.inputs.0"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0.producers.0.inputs.0"
                                   }
                                 },
                                 {
@@ -26558,7 +26635,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -29337,7 +29414,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -29476,7 +29553,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -29785,7 +29862,7 @@
                                     "item": "minecraft:deepslate_redstone_ore",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0.producers.0.inputs.0"
+                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0.producers.0.inputs.0"
                                   }
                                 }
                               ]
@@ -29806,7 +29883,7 @@
                                     "item": "minecraft:redstone_ore",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0.producers.1.inputs.0"
+                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0.producers.1.inputs.0"
                                   }
                                 }
                               ]
@@ -29827,7 +29904,7 @@
                                     "item": "minecraft:deepslate_redstone_ore",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0.producers.0.inputs.0"
+                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0.producers.0.inputs.0"
                                   }
                                 }
                               ]
@@ -29848,7 +29925,7 @@
                                     "item": "minecraft:redstone_ore",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0.producers.1.inputs.0"
+                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0.producers.1.inputs.0"
                                   }
                                 }
                               ]
@@ -29869,7 +29946,7 @@
                                     "item": "minecraft:emerald",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0.producers.2.inputs.0"
+                                    "back_reference": "root.producers.5.inputs.1.producers.0.inputs.0.producers.2.inputs.0"
                                   }
                                 }
                               ]
@@ -29973,7 +30050,119 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "expandable": false,
+                          "back_reference": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "expandable": false,
+                "back_reference": null
+              }
+            }
+          ]
+        },
+        {
+          "method": "brewing",
+          "station": "brewing_stand",
+          "note": null,
+          "source_id": "brewing/container/splash/long_freezing",
+          "inputs": [
+            {
+              "label": "minecraft:gunpowder",
+              "item": "minecraft:gunpowder",
+              "tag": null,
+              "count": 1,
+              "members": [],
+              "node": {
+                "item": "minecraft:gunpowder",
+                "producers": [],
+                "expandable": false,
+                "back_reference": "root.producers.1.inputs.0"
+              }
+            },
+            {
+              "label": "minecraft:potion/long_freezing",
+              "item": "minecraft:potion/long_freezing",
+              "tag": null,
+              "count": 1,
+              "members": [],
+              "node": {
+                "item": "minecraft:potion/long_freezing",
+                "producers": [
+                  {
+                    "method": "brewing",
+                    "station": "brewing_stand",
+                    "note": null,
+                    "source_id": "brewing/modifier/long/freezing",
+                    "inputs": [
+                      {
+                        "label": "minecraft:redstone",
+                        "item": "minecraft:redstone",
+                        "tag": null,
+                        "count": 1,
+                        "members": [],
+                        "node": {
+                          "item": "minecraft:redstone",
+                          "producers": [],
+                          "expandable": false,
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
+                        }
+                      },
+                      {
+                        "label": "minecraft:potion/freezing",
+                        "item": "minecraft:potion/freezing",
+                        "tag": null,
+                        "count": 1,
+                        "members": [],
+                        "node": {
+                          "item": "minecraft:potion/freezing",
+                          "producers": [
+                            {
+                              "method": "brewing",
+                              "station": "brewing_stand",
+                              "note": null,
+                              "source_id": "brewing/effect/freezing",
+                              "inputs": [
+                                {
+                                  "label": "minecraft:ice_ball",
+                                  "item": "minecraft:ice_ball",
+                                  "tag": null,
+                                  "count": 1,
+                                  "members": [],
+                                  "node": {
+                                    "item": "minecraft:ice_ball",
+                                    "producers": [
+                                      {
+                                        "method": "mob_loot",
+                                        "station": null,
+                                        "note": "dropped by Frostbite",
+                                        "source_id": "droptable/Frostbite",
+                                        "inputs": []
+                                      }
+                                    ],
+                                    "expandable": false,
+                                    "back_reference": null
+                                  }
+                                },
+                                {
+                                  "label": "minecraft:potion/awkward",
+                                  "item": "minecraft:potion/awkward",
+                                  "tag": null,
+                                  "count": 1,
+                                  "members": [],
+                                  "node": {
+                                    "item": "minecraft:potion/awkward",
+                                    "producers": [],
+                                    "expandable": false,
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -30036,7 +30225,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30386,7 +30575,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30427,7 +30616,7 @@
                                     "item": "minecraft:potion/night_vision",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.11.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -30490,7 +30679,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30531,7 +30720,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -30594,7 +30783,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30607,7 +30796,7 @@
                           "item": "minecraft:potion/night_vision",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.6.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.7.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -30663,7 +30852,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30676,7 +30865,7 @@
                           "item": "minecraft:potion/poison",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.1.inputs.1"
+                          "back_reference": "root.producers.4.inputs.1.producers.1.inputs.1"
                         }
                       }
                     ]
@@ -30732,7 +30921,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30781,7 +30970,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -30844,7 +31033,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30900,7 +31089,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -30963,7 +31152,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -30991,7 +31180,7 @@
                                     "item": "minecraft:redstone",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
+                                    "back_reference": "root.producers.11.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
                                   }
                                 },
                                 {
@@ -31067,7 +31256,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31095,7 +31284,7 @@
                                     "item": "minecraft:redstone",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.9.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
+                                    "back_reference": "root.producers.11.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
                                   }
                                 },
                                 {
@@ -31171,7 +31360,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31212,7 +31401,7 @@
                                     "item": "minecraft:potion/leaping",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.15.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.17.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -31246,7 +31435,7 @@
                                     "item": "minecraft:potion/swiftness",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.15.inputs.1.producers.1.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.17.inputs.1.producers.1.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -31309,7 +31498,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31350,7 +31539,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -31413,7 +31602,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31441,7 +31630,7 @@
                                     "item": "minecraft:sugar",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0.producers.0.inputs.2"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0.producers.0.inputs.2"
                                   }
                                 },
                                 {
@@ -31454,7 +31643,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -31517,7 +31706,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31580,7 +31769,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -31643,7 +31832,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31684,7 +31873,7 @@
                                     "item": "minecraft:potion/awkward",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -31747,7 +31936,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -31885,7 +32074,7 @@
                           "item": "minecraft:redstone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.9.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -32067,7 +32256,7 @@
                           "item": "minecraft:rabbit_foot",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.7.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.8.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -32101,7 +32290,7 @@
                           "item": "minecraft:glistering_melon_slice",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.5.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -32380,7 +32569,7 @@
                           "item": "minecraft:stone",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.5.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.6.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -32486,6 +32675,40 @@
                           ],
                           "expandable": false,
                           "back_reference": null
+                        }
+                      },
+                      {
+                        "label": "minecraft:potion/water",
+                        "item": "minecraft:potion/water",
+                        "tag": null,
+                        "count": 1,
+                        "members": [],
+                        "node": {
+                          "item": "minecraft:potion/water",
+                          "producers": [],
+                          "expandable": false,
+                          "back_reference": "root.producers.1.inputs.1.producers.0.inputs.1"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "method": "brewing",
+                    "station": "brewing_stand",
+                    "note": null,
+                    "source_id": "brewing/base/mundane",
+                    "inputs": [
+                      {
+                        "label": "minecraft:ice_ball",
+                        "item": "minecraft:ice_ball",
+                        "tag": null,
+                        "count": 1,
+                        "members": [],
+                        "node": {
+                          "item": "minecraft:ice_ball",
+                          "producers": [],
+                          "expandable": false,
+                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -32611,7 +32834,7 @@
                                     "item": "minecraft:gold_nugget",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0.producers.1.inputs.0"
+                                    "back_reference": "root.producers.5.inputs.1.producers.0.inputs.0.producers.1.inputs.0"
                                   }
                                 },
                                 {
@@ -32645,7 +32868,7 @@
                                     "item": "minecraft:emerald",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0.producers.2.inputs.0"
+                                    "back_reference": "root.producers.5.inputs.1.producers.0.inputs.0.producers.2.inputs.0"
                                   }
                                 }
                               ]
@@ -32721,7 +32944,7 @@
                           "item": "minecraft:slime_block",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.11.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.11.inputs.0"
                         }
                       },
                       {
@@ -32790,7 +33013,7 @@
                           "item": "minecraft:spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.4.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.4.inputs.0"
                         }
                       },
                       {
@@ -32859,7 +33082,7 @@
                           "item": "minecraft:ghast_tear",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.7.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.7.inputs.0"
                         }
                       },
                       {
@@ -33012,7 +33235,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -33025,7 +33248,7 @@
                           "item": "minecraft:potion/leaping",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.10.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.12.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -33046,7 +33269,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -33059,7 +33282,7 @@
                           "item": "minecraft:potion/swiftness",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.17.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.19.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -33115,7 +33338,7 @@
                           "item": "minecraft:blaze_powder",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.6.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.6.inputs.0"
                         }
                       },
                       {
@@ -33184,7 +33407,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -33317,7 +33540,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -33345,7 +33568,7 @@
                                     "item": "minecraft:glowstone_dust",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.30.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
+                                    "back_reference": "root.producers.32.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
                                   }
                                 },
                                 {
@@ -33541,7 +33764,7 @@
                                     "item": "minecraft:potion/healing",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.30.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.32.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -33575,7 +33798,7 @@
                                     "item": "minecraft:potion/poison",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.30.inputs.1.producers.1.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.32.inputs.1.producers.1.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -33638,7 +33861,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -33651,7 +33874,7 @@
                           "item": "minecraft:potion/healing",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -33707,7 +33930,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -33720,7 +33943,7 @@
                           "item": "minecraft:potion/leaping",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.10.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.12.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -33776,7 +33999,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -33789,7 +34012,7 @@
                           "item": "minecraft:potion/poison",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.1.inputs.1"
+                          "back_reference": "root.producers.4.inputs.1.producers.1.inputs.1"
                         }
                       }
                     ]
@@ -33845,7 +34068,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -33858,7 +34081,7 @@
                           "item": "minecraft:potion/regeneration",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.13.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.15.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -33914,7 +34137,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -33942,7 +34165,7 @@
                                     "item": "minecraft:glowstone_dust",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.30.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
+                                    "back_reference": "root.producers.32.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
                                   }
                                 },
                                 {
@@ -33955,7 +34178,7 @@
                                     "item": "minecraft:potion/leaping",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.15.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.17.inputs.1.producers.0.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -33983,7 +34206,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -34011,7 +34234,7 @@
                                     "item": "minecraft:glowstone_dust",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.30.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
+                                    "back_reference": "root.producers.32.inputs.1.producers.0.inputs.1.producers.0.inputs.0"
                                   }
                                 },
                                 {
@@ -34024,7 +34247,7 @@
                                     "item": "minecraft:potion/swiftness",
                                     "producers": [],
                                     "expandable": false,
-                                    "back_reference": "root.producers.15.inputs.1.producers.1.inputs.1.producers.0.inputs.1"
+                                    "back_reference": "root.producers.17.inputs.1.producers.1.inputs.1.producers.0.inputs.1"
                                   }
                                 }
                               ]
@@ -34052,7 +34275,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -34065,7 +34288,7 @@
                           "item": "minecraft:potion/slowness",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.15.inputs.1.producers.2.inputs.1"
+                          "back_reference": "root.producers.17.inputs.1.producers.2.inputs.1"
                         }
                       }
                     ]
@@ -34121,7 +34344,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -34134,7 +34357,7 @@
                           "item": "minecraft:potion/strength",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.16.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.18.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -34190,7 +34413,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -34203,7 +34426,7 @@
                           "item": "minecraft:potion/swiftness",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.17.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.19.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -34259,7 +34482,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -34272,7 +34495,7 @@
                           "item": "minecraft:potion/turtle_master",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.18.inputs.1.producers.0.inputs.1"
+                          "back_reference": "root.producers.20.inputs.1.producers.0.inputs.1"
                         }
                       }
                     ]
@@ -34328,7 +34551,7 @@
                           "item": "minecraft:sugar",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.1.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.1.inputs.0"
                         }
                       },
                       {
@@ -34397,7 +34620,7 @@
                           "item": "minecraft:glowstone_dust",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.30.inputs.1.producers.2.inputs.0"
+                          "back_reference": "root.producers.32.inputs.1.producers.2.inputs.0"
                         }
                       },
                       {
@@ -34795,7 +35018,7 @@
                           "item": "minecraft:fermented_spider_eye",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.3.inputs.1.producers.0.inputs.0"
+                          "back_reference": "root.producers.4.inputs.1.producers.0.inputs.0"
                         }
                       },
                       {
@@ -34864,7 +35087,7 @@
                           "item": "minecraft:cobweb",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.10.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.10.inputs.0"
                         }
                       },
                       {
@@ -34933,7 +35156,7 @@
                           "item": "minecraft:breeze_rod",
                           "producers": [],
                           "expandable": false,
-                          "back_reference": "root.producers.22.inputs.1.producers.8.inputs.0"
+                          "back_reference": "root.producers.24.inputs.1.producers.8.inputs.0"
                         }
                       },
                       {
