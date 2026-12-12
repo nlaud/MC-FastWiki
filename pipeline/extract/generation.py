@@ -290,7 +290,10 @@ def _extract_blocks_from_config(
         if block is not None:
             blocks.append(block)
 
-    return blocks, vein_size
+    # One placed feature is one vein of a block, however many targets name it.
+    # 26.4's ore features list the same ore under more than one target, which
+    # without this listed every vein twice and doubled its tries per chunk.
+    return list(dict.fromkeys(blocks)), vein_size
 
 
 def band_of_placement(
