@@ -114,6 +114,20 @@ def test_extract_blocks_from_config() -> None:
     assert size is None
 
 
+def test_an_ore_named_by_two_targets_is_one_block() -> None:
+    """26.4 lists one ore under several targets; it must still count as one vein."""
+    ore_cfg = {
+        "size": 4,
+        "targets": [
+            {"state": "minecraft:diamond_ore"},
+            {"state": "minecraft:deepslate_diamond_ore"},
+            {"state": "minecraft:diamond_ore"},
+        ],
+    }
+    blocks, _ = _extract_blocks_from_config("minecraft:ore", ore_cfg)
+    assert blocks == ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"]
+
+
 def test_band_clips_to_the_build_range_and_peaks_on_the_declared_one() -> None:
     """A band below the world floor is clipped; the trapezoid peak is not moved with it.
 
