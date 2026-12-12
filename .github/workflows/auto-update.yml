@@ -93,6 +93,10 @@ jobs:
         id: build
         if: steps.decision.outputs.should_run == 'true'
         continue-on-error: true
+        env:
+          # Authenticates the mcmeta lookups on api.github.com, which an
+          # anonymous runner can exhaust (60 requests an hour per IP).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
           if [ "${{ steps.mode.outputs.mode }}" = "wiki" ]; then
