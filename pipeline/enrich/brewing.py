@@ -146,6 +146,9 @@ WIKI_NAME_TO_ITEM_ID: Mapping[str, str] = {
     "Pufferfish": "minecraft:pufferfish",
     "Turtle Shell": "minecraft:turtle_helmet",
     "Phantom Membrane": "minecraft:phantom_membrane",
+    # Shipped in Java 26.4; the wiki dropped its `{{upcoming}}` marker in
+    # December 2026, so the row now reaches this lookup.
+    "Ice Ball": "minecraft:ice_ball",
     "Gunpowder": GUNPOWDER_ITEM,
     "Dragon's Breath": DRAGON_BREATH_ITEM,
 }
@@ -177,7 +180,9 @@ _ANCHOR_TEMPLATE = re.compile(r"\{\{anchor\|[^}]*\}\}")
 # `{{upcoming|...}}` marker: `Ice Ball{{upcoming|Fourth Drop 2026}}` joined the
 # Effect ingredients table in late September 2026. The build pins a released
 # Java version, so an upcoming ingredient has no registry item to map to yet and
-# is left out until a release ships it and the wiki drops the marker.
+# is left out until a release ships it and the wiki drops the marker. Ice Ball
+# shipped in 26.4 and is mapped in `WIKI_NAME_TO_ITEM_ID`; the next ingredient
+# to lose its marker needs the same one-line entry there.
 _UPCOMING_TEMPLATE = re.compile(r"\{\{\s*upcoming\b[^}]*\}\}", re.IGNORECASE)
 _CELL_ATTRS = re.compile(r'^\s*(?P<attrs>(?:[A-Za-z-]+="[^"]*"\s*)+)\|(?P<content>.*)$', re.DOTALL)
 _ROWSPAN = re.compile(r'rowspan="(\d+)"')

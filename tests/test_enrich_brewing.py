@@ -12,7 +12,7 @@ corrupted cell.
 import pytest
 
 from pipeline.enrich import EnrichError
-from pipeline.enrich.brewing import BrewingIndex, parse_brewing
+from pipeline.enrich.brewing import BrewingIndex, EffectRecipe, parse_brewing
 
 # --- The real `Effect ingredients` table, verified live 2026-09-01 ----------
 
@@ -291,6 +291,27 @@ def test_an_ingredient_marked_upcoming_is_left_out() -> None:
 
     assert index.effect_recipes == baseline.effect_recipes
     assert index.corruption_map == baseline.corruption_map
+
+
+def test_a_released_ice_ball_row_maps_to_its_item() -> None:
+    """Once the wiki drops the `{{upcoming}}` marker, Ice Ball resolves to its registry item."""
+    released_row = (
+        "|-\n"
+        "!{{anchor|Ice Ball}}[[Ice Ball]]\n"
+        "|{{Slot|Ice Ball}}\n"
+        "|[[Chilled]]\n"
+        "| [[Slowness]]\n"
+    )
+    with_released = EFFECT_INGREDIENTS.replace(
+        "|[[Oozing]]\n|}", "|[[Oozing]]\n" + released_row + "|}"
+    )
+    assert "Ice Ball" in with_released
+
+    index = parse_brewing(page(effect_ingredients=with_released))
+
+    assert EffectRecipe(ingredient_item="minecraft:ice_ball", effect_name="Chilled") in (
+        index.effect_recipes
+    )
 
 
 def test_an_upcoming_base_ingredient_is_left_out() -> None:
