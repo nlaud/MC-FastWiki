@@ -12,6 +12,7 @@ parser stays pure and its tests need no socket.
 
 import http.client
 import json
+import os
 import urllib.error
 import urllib.request
 from collections.abc import Callable
@@ -24,6 +25,8 @@ from pipeline import __version__
 __all__ = [
     "ALLOWED_SCHEMES",
     "DEFAULT_TIMEOUT_SECONDS",
+    "GITHUB_API_HOST",
+    "GITHUB_TOKEN_ENV",
     "OPENER",
     "USER_AGENT",
     "WIKI_API_URL",
@@ -160,6 +163,14 @@ class HttpsOnlyRedirectHandler(urllib.request.HTTPRedirectHandler):
 # nothing to do with this pipeline.
 OPENER = urllib.request.build_opener(HttpsOnlyRedirectHandler())
 
+# GitHub allows an unauthenticated caller 60 API requests an hour per IP, and a
+# hosted Actions runner shares its IP with other jobs, so the mcmeta tag lookup
+# failed with "403: rate limit exceeded" on Dec 10 and Dec 11 2026. When the
+# environment holds a token, requests to the GitHub API send it; no other host
+# ever sees it.
+GITHUB_TOKEN_ENV = "GITHUB_TOKEN"
+GITHUB_API_HOST = "api.github.com"
+
 
 def build_request(url: str) -> urllib.request.Request:
     """Return the GET request that this project sends to `url`.
@@ -169,7 +180,13 @@ def build_request(url: str) -> urllib.request.Request:
     scheme = urlsplit(url).scheme
     if scheme not in ALLOWED_SCHEMES:
         raise FetchError(f"{url} uses the scheme {scheme!r}. This pipeline fetches HTTPS only.")
-    return urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
+    token = os.environ.get(GITHUB_TOKEN_ENV, "").strip()
+    if token and urlsplit(url).hostname == GITHUB_API_HOST:
+        # Unredirected, so a redirect to another host (the tarball endpoint
+        # sends one to codeload) never carries the token with it.
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
+    return request
 
 
 def get_bytes(url: str, *, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> bytes:

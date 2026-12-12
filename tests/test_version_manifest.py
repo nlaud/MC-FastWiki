@@ -264,6 +264,33 @@ def test_the_request_carries_the_project_user_agent() -> None:
     assert "MC-FastWiki" in USER_AGENT
 
 
+GITHUB_REF = "https://api.github.com/repos/misode/mcmeta/git/ref/tags/26.4-summary"
+
+
+def test_a_github_api_request_sends_the_token(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An anonymous runner hits GitHub's 60-an-hour limit; the token lifts it."""
+    monkeypatch.setenv("GITHUB_TOKEN", "t0ken")
+    request = build_request(GITHUB_REF)
+    assert request.unredirected_hdrs.get("Authorization") == "Bearer t0ken"
+    # Unredirected: a redirect to another host must not carry the token.
+    assert "Authorization" not in request.headers
+
+
+def test_no_other_host_ever_sees_the_token(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GITHUB_TOKEN", "t0ken")
+    for url in (
+        VERSION_MANIFEST_URL,
+        "https://raw.githubusercontent.com/misode/mcmeta/x/summary.json",
+        "https://api.github.com.example.com/repos/x",
+    ):
+        assert build_request(url).get_header("Authorization") is None
+
+
+def test_no_token_sends_no_authorization(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    assert build_request(GITHUB_REF).get_header("Authorization") is None
+
+
 def test_the_request_rejects_a_scheme_that_is_not_https() -> None:
     """`urlopen` also serves `file:`, which would read a local path as a fetch."""
     with pytest.raises(FetchError, match="HTTPS only"):
