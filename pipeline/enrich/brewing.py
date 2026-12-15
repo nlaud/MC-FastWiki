@@ -186,6 +186,15 @@ _ANCHOR_TEMPLATE = re.compile(r"\{\{anchor\|[^}]*\}\}")
 _UPCOMING_TEMPLATE = re.compile(r"\{\{\s*upcoming\b[^}]*\}\}", re.IGNORECASE)
 _CELL_ATTRS = re.compile(r'^\s*(?P<attrs>(?:[A-Za-z-]+="[^"]*"\s*)+)\|(?P<content>.*)$', re.DOTALL)
 _ROWSPAN = re.compile(r'rowspan="(\d+)"')
+# The heading of the `Un-brewable potions` section, at any level and in the
+# spellings the wiki has a reason to use ("Un-brewable", "Unbrewable",
+# "Non-brewable"). The Dec 15 2026 weekly refresh found the exact
+# `UNBREWABLE_HEADING` gone from the live page, and every other section still
+# parsed, so the section was renamed, moved or dropped.
+_UNBREWABLE_HEADING_LINE = re.compile(
+    r"^(?P<level>=+)[ \t]*(?:un|non)-?brewable[ \t]+potions?[ \t]*(?P=level)[ \t]*$",
+    re.MULTILINE | re.IGNORECASE,
+)
 _UNBREWABLE_LINK = re.compile(
     r"\[\[(?:[^\]|]*\|)?(?P<label>[^\]]+)\]\](?:\{\{only\|(?P<edition>[^}]+)\}\})?"
 )
@@ -476,8 +485,18 @@ def _parse_unbrewable(text: str, *, source: str) -> tuple[str, ...]:
     A name marked `{{only|bedrock...}}` or `{{only|be...}}` is dropped, per
     non-negotiable 1 of CLAUDE.md: `potion of Decay` is Bedrock's own
     unbrewable potion, not Java's.
+
+    A page with no such section yields no names rather than failing the
+    build. Nothing downstream reads `unbrewable_names`: which potions have no
+    brewing recipe is pinned against the registry in `tests/test_obtain_
+    brewing.py`, not taken from this list. So this section going missing says
+    nothing about the recipes the build does use, unlike a missing Effect
+    ingredients or Base potions section, which still raises.
     """
-    section = _section(text, UNBREWABLE_HEADING, source=source)
+    heading = _UNBREWABLE_HEADING_LINE.search(text)
+    if heading is None:
+        return ()
+    section = _section(text, heading.group(0), source=source)
     names = []
     for match in _UNBREWABLE_LINK.finditer(section):
         edition = match.group("edition")
