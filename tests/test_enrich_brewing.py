@@ -338,9 +338,30 @@ def test_a_missing_splash_lingering_mention_raises() -> None:
         parse_brewing(text)
 
 
-def test_a_missing_un_brewable_section_raises() -> None:
-    text = EFFECT_INGREDIENTS + BASE_POTIONS + SPLASH_LINGERING
-    with pytest.raises(EnrichError, match="Un-brewable"):
+def test_a_missing_un_brewable_section_yields_no_names() -> None:
+    """The Dec 15 2026 refresh found the live page without this section.
+
+    Nothing downstream reads `unbrewable_names`, so its absence must not
+    fail the build the way a missing recipe section does.
+    """
+    index = parse_brewing(EFFECT_INGREDIENTS + BASE_POTIONS + SPLASH_LINGERING)
+    assert index.unbrewable_names == ()
+
+
+@pytest.mark.parametrize(
+    "heading",
+    ["== Un-brewable potions ==", "=== Unbrewable potions ===", "==== Non-brewable potion ===="],
+)
+def test_a_renamed_or_relevelled_un_brewable_heading_is_still_read(heading: str) -> None:
+    text = page().replace("=== Un-brewable potions ===", heading)
+    index = parse_brewing(text)
+    assert "potion of Luck" in index.unbrewable_names
+    assert "potion of Decay" not in index.unbrewable_names
+
+
+def test_an_un_brewable_section_that_names_nothing_still_raises() -> None:
+    text = page().replace(UNBREWABLE, "\n=== Un-brewable potions ===\nNone.\n")
+    with pytest.raises(EnrichError, match="names nothing"):
         parse_brewing(text)
 
 
