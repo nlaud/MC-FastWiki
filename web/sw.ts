@@ -10,9 +10,14 @@ self.addEventListener("install", (event: ExtendableEvent) => {
   void self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Resolve URLs relative to the worker scope
-      const urlsToCache = PRECACHE_URLS.map((url) => new URL(url, self.location.href).href);
-      await cache.addAll(urlsToCache);
+      // Resolve URLs relative to the worker scope. `cache: "reload"` skips the
+      // browser's HTTP cache, which keeps each file for its own few minutes:
+      // without it one install could take a fresh sprites.json and an older
+      // sprites.png, and serve that mismatched pair until the next deploy.
+      const requests = PRECACHE_URLS.map(
+        (url) => new Request(new URL(url, self.location.href).href, { cache: "reload" }),
+      );
+      await cache.addAll(requests);
     }),
   );
 });
@@ -67,15 +72,30 @@ self.addEventListener("fetch", (event: FetchEvent) => {
           .then((fallback) => fallback || fetch(request));
       }
 
-      return fetch(request).then((networkResponse) => {
-        if (networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          void caches.open(CACHE_NAME).then((cache) => {
-            void cache.put(request, responseToCache);
-          });
-        }
-        return networkResponse;
-      });
+      return fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            void caches.open(CACHE_NAME).then((cache) => {
+              void cache.put(request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(async (error: unknown) => {
+          // The sprite sheet is requested as `sprites.png?v=<layout>`, so the
+          // first request after a deploy misses the precached plain
+          // `sprites.png`. Offline, serve that copy rather than no icons: it
+          // was installed together with this worker's own sprites.json, so
+          // it is the sheet that map points into.
+          if (url.search !== "") {
+            const fallback = await caches.match(request, { ignoreSearch: true });
+            if (fallback) {
+              return fallback;
+            }
+          }
+          throw error;
+        });
     }),
   );
 });

@@ -44,6 +44,7 @@ describe("createIconElement", () => {
     expect(el.style.height).toBe("16px");
     expect(el.style.backgroundSize).toBe("512px 2812px");
     expect(el.style.backgroundPosition).toBe("-432px -2492px");
+    expect(el.style.backgroundImage).toMatch(/data\/sprites\.png\?v=[0-9a-f]{8}/);
   });
 
   it("halves a 32x32 frame, so item icons match the 16x16 ones beside them", async () => {
@@ -80,5 +81,31 @@ describe("createIconElement", () => {
 
     expect(el.classList.contains("is-empty")).toBe(true);
     expect(el.style.backgroundImage).toBe("");
+  });
+});
+
+describe("atlas image URL", () => {
+  it("names the sheet by the layout that points into it", async () => {
+    const { atlasImageUrl } = await import("./icon.js");
+    const url = atlasImageUrl(atlas, "./");
+
+    expect(url).toMatch(/^\.\/data\/sprites\.png\?v=[0-9a-f]{8}$/);
+  });
+
+  it("gives a moved frame a new sheet URL, so a cached sheet from another build is never reused", async () => {
+    const { atlasImageUrl } = await import("./icon.js");
+    const moved: Atlas = {
+      ...atlas,
+      sprites: { ...atlas.sprites, "EntitySprite:zombie": { x: 448, y: 2492, w: 16, h: 16 } },
+    };
+
+    expect(atlasImageUrl(moved, "./")).not.toBe(atlasImageUrl(atlas, "./"));
+  });
+
+  it("keeps the same URL for the same layout, so the browser can still cache it", async () => {
+    const { atlasImageUrl } = await import("./icon.js");
+    const copy: Atlas = JSON.parse(JSON.stringify(atlas)) as Atlas;
+
+    expect(atlasImageUrl(copy, "./")).toBe(atlasImageUrl(atlas, "./"));
   });
 });
