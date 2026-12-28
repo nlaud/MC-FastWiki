@@ -25,6 +25,50 @@ void loadAtlas()
 const DISPLAY_SIZE = 16;
 
 /**
+ * A short fingerprint of an atlas's layout: its size and every frame it places.
+ *
+ * `sprites.json` and `sprites.png` are two files that are only right as a pair,
+ * but a browser fetches and caches them one at a time -- the HTTP cache, the
+ * service worker's cache and the CDN each keep their own copy of each. A map
+ * from one build over the sheet from another draws every icon from the wrong
+ * place, usually a neighbour: a phone showed Blue Dye as the Bolt armor trim
+ * three frames along. Naming the sheet by the layout that points into it makes
+ * the URL of a sheet unique to the map that reads it, so no cache can hand a
+ * map a sheet it was not built with.
+ *
+ * FNV-1a over a canonical string, because it needs no async crypto API and the
+ * value only has to change when the layout does.
+ */
+export function atlasFingerprint(atlas: Atlas): string {
+  let hash = 0x811c9dc5;
+  const feed = (text: string): void => {
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+  };
+  feed(`${atlas.image}|${atlas.width.toString()}x${atlas.height.toString()}`);
+  for (const key of Object.keys(atlas.sprites).sort()) {
+    const f = atlas.sprites[key];
+    if (!f) continue;
+    feed(`|${key}:${f.x.toString()},${f.y.toString()},${f.w.toString()},${f.h.toString()}`);
+  }
+  return hash.toString(16).padStart(8, "0");
+}
+
+const fingerprints = new WeakMap<Atlas, string>();
+
+/** The URL of the sheet `atlas` was built with, versioned by its layout. */
+export function atlasImageUrl(atlas: Atlas, base: string): string {
+  let fingerprint = fingerprints.get(atlas);
+  if (fingerprint === undefined) {
+    fingerprint = atlasFingerprint(atlas);
+    fingerprints.set(atlas, fingerprint);
+  }
+  return `${base}data/${atlas.image}?v=${fingerprint}`;
+}
+
+/**
  * Creates an element representing an entity icon.
  * If the atlas is available and has the icon key, renders a cropped pixelated sprite.
  *
@@ -61,7 +105,12 @@ export function createIconElement(iconKey?: string, options?: IconOptions): HTML
 
   el.dataset["icon"] = iconKey;
 
-  const applyFrame = (frame: SpriteFrame, atlas: Atlas, imagePath: string): void => {
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+
+  const applyFrame = (frame: SpriteFrame, atlas: Atlas): void => {
+    const imagePath = atlasImageUrl(atlas, base);
     // Scaling the frame means scaling the whole atlas behind it by the same
     // factor, because the frame is a window onto one shared image.
     const box = options?.size ?? DISPLAY_SIZE;
@@ -79,14 +128,9 @@ export function createIconElement(iconKey?: string, options?: IconOptions): HTML
     el.classList.add("has-sprite");
   };
 
-  const base = import.meta.env.BASE_URL.endsWith("/")
-    ? import.meta.env.BASE_URL
-    : `${import.meta.env.BASE_URL}/`;
-  const imagePath = `${base}data/sprites.png`;
-
   const cachedFrame = cachedAtlas?.sprites[iconKey];
   if (cachedAtlas && cachedFrame) {
-    applyFrame(cachedFrame, cachedAtlas, imagePath);
+    applyFrame(cachedFrame, cachedAtlas);
   } else {
     // Attempt to load atlas if not already cached
     void loadAtlas()
@@ -94,7 +138,7 @@ export function createIconElement(iconKey?: string, options?: IconOptions): HTML
         cachedAtlas = atlas;
         const frame = atlas.sprites[iconKey];
         if (frame) {
-          applyFrame(frame, atlas, imagePath);
+          applyFrame(frame, atlas);
         }
       })
       .catch(() => {
